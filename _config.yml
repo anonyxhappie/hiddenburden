@@ -1,0 +1,7 @@
+title: The Hidden Burden
+description: Evidence-led research on everyday consumer exposures and structural health policy in India.
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  syntax_highlighter: rouge
