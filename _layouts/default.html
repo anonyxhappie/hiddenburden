@@ -47,16 +47,17 @@
 </head>
 <body>
   <main>
+
+    {{ content }}
   <nav class="report-actions" aria-label="Research report actions">
     <a class="action-link" href="{{ '/assets/the-hidden-burden-research.pdf' | relative_url }}" download>
-      <span class="action-icon" aria-hidden="true">↓</span> Download research (PDF)
+      <span class="action-icon" aria-hidden="true">↓</span> Download
     </a>
     <button class="share-button" id="share-report" type="button">
-      <span class="action-icon" aria-hidden="true">↗</span> Share report
+      <span class="action-icon" aria-hidden="true">↗</span> Share
     </button>
     <span class="share-status" id="share-status" role="status" aria-live="polite"></span>
   </nav>
-    {{ content }}
     <footer class="site-footer">The Hidden Burden · Evidence review and policy analysis</footer>
   </main>
   <script>
