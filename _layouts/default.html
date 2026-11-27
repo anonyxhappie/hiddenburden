@@ -34,14 +34,78 @@
     th { background: #f3f5f8; font-family: system-ui, sans-serif; }
     code { padding: .12em .35em; background: #f1f3f5; border-radius: 4px; font-size: .88em; }
     hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+    .report-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 1.5rem; font: 600 15px/1.4 system-ui, -apple-system, sans-serif; }
+    .action-link, .share-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 11px 18px; border: 1px solid #155eef; border-radius: 8px; font: inherit; text-decoration: none; cursor: pointer; }
+    .action-link { background: #155eef; color: #fff; }
+    .share-button { background: #fff; color: #155eef; }
+    .action-link:hover { background: #004eeb; }
+    .share-button:hover { background: #eff4ff; }
+    .action-link:focus-visible, .share-button:focus-visible { outline: 3px solid #84adff; outline-offset: 3px; }
+    .share-status { min-height: 1.4em; color: var(--muted); font: 14px/1.4 system-ui, -apple-system, sans-serif; }
     .site-footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--line); color: var(--muted); font: 13px/1.5 system-ui, sans-serif; }
-    @media (max-width: 600px) { body { font-size: 16px; } main { width: 100%; margin: 0; border: 0; border-radius: 0; padding: 24px 20px 48px; } }
+    @media (max-width: 600px) { body { font-size: 16px; } main { width: 100%; margin: 0; border: 0; border-radius: 0; padding: 24px 20px 48px; } .report-actions > a, .report-actions > button { flex: 1 1 100%; } }
+    @media print { body { background: #fff; } main { width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; } .report-actions, .site-footer { display: none; } a { color: inherit; } table { display: table; overflow: visible; } }
   </style>
 </head>
 <body>
   <main>
+  <nav class="report-actions" aria-label="Research report actions">
+    <a class="action-link" href="{{ '/assets/the-hidden-burden-research.pdf' | relative_url }}" download>
+      Download research (PDF)
+    </a>
+    <button class="share-button" id="share-report" type="button">
+      Share report
+    </button>
+    <span class="share-status" id="share-status" role="status" aria-live="polite"></span>
+  </nav>
     {{ content }}
     <footer class="site-footer">The Hidden Burden · Evidence review and policy analysis</footer>
   </main>
+  <script>
+    (() => {
+      const button = document.getElementById('share-report');
+      const status = document.getElementById('share-status');
+      if (!button || !status) return;
+
+      async function copyReportLink() {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(window.location.href);
+          } else {
+            const field = document.createElement('textarea');
+            field.value = window.location.href;
+            field.setAttribute('readonly', '');
+            field.style.position = 'fixed';
+            field.style.opacity = '0';
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand('copy');
+            field.remove();
+            if (!copied) throw new Error('Copy unavailable');
+          }
+          status.textContent = 'Link copied to clipboard.';
+        } catch {
+          status.textContent = 'Copy unavailable. Select and copy the page address.';
+        }
+      }
+
+      button.addEventListener('click', async () => {
+        status.textContent = '';
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: document.title,
+              text: 'Read this research report',
+              url: window.location.href
+            });
+            return;
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+          }
+        }
+        await copyReportLink();
+      });
+    })();
+  </script>
 </body>
 </html>
