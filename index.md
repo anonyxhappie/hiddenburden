@@ -1,3 +1,9 @@
+---
+layout: default
+title: The Hidden Burden — Consumer Exposures and Root Causes in India
+description: Evidence review of everyday consumer exposures, health risks, and structural policy fixes in India.
+---
+
 # The Hidden Burden: How Everyday Consumer Industries Affect Indian Health—and the Structural Fixes Needed
 
 ## Executive Summary
